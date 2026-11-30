@@ -168,7 +168,7 @@ services:
       start_period: 30s
 
   media-screener-api:
-    image: ghcr.io/cmiic/media-screener-api:v1.0.3@sha256:7f128bae0646aabb5612992d10b421a68dce0274858c1488ffd116405170419c
+    image: ghcr.io/cmiic/media-screener-api:v1.0.6@sha256:8bf8e67cde5452c3f8274ac097757ee63d78755b29517d4f43c7025c6d9223a5
     read_only: true
     tmpfs:
       - /tmp:size=512m
