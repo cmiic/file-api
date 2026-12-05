@@ -88,8 +88,11 @@ docker compose -f compose.dev.yaml down
 docker compose -f compose.dev.yaml down -v   # destructive
 ```
 
-To iterate on the Go service alone, [.devcontainer](.devcontainer) builds the
-`dev` stage and runs `air` for live reloading.
+To iterate on the Go service alone, run it from the checkout with the same `.env`. It stores files under `tmp/files` and listens on 8080 like the Compose stack, so stop the stack first or set `PORT`:
+
+```bash
+(set -a && . ./.env && BASE_PATH="$PWD/tmp/files" go -C app run .)
+```
 
 ### Tests
 

@@ -36,14 +36,6 @@ COPY app/ .
 ARG APP_VERSION=dev
 RUN CGO_ENABLED=0 go build -ldflags "-X main.version=${APP_VERSION}" -o file-api .
 
-# Development: the builder plus Air for live reloading, which .devcontainer
-# targets. Release and CI builds target the final stage and never build this
-# one, so they download nothing for it. Air comes from the tools module, whose
-# go.sum locks it and every dependency.
-FROM builder AS dev
-COPY tools/go.mod tools/go.sum /tools/
-RUN go -C /tools install tool
-
 # Stage 2: Production (This is what Podman uses)
 FROM docker.io/library/debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 WORKDIR /app
