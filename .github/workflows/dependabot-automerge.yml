@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - id: evaluate
-        uses: cmiic/dependabot-automation/merge@dabf520007ffb4b475f0e3648aae2c56c05d32d8 # v2.5.2
+        uses: cmiic/dependabot-automation/merge@e557bcdcc5b9ec76fe08e98320f4fbf16fe362a8 # v2.5.3
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           quarantine-days: "1"
@@ -28,7 +28,7 @@ jobs:
           allowed-ecosystems: github_actions,docker,docker_compose
 
       - if: steps.evaluate.outputs.candidate == 'true' && steps.evaluate.outputs.quarantine-passed == 'true'
-        uses: cmiic/dependabot-automation/cron@dabf520007ffb4b475f0e3648aae2c56c05d32d8 # v2.5.2
+        uses: cmiic/dependabot-automation/cron@e557bcdcc5b9ec76fe08e98320f4fbf16fe362a8 # v2.5.3
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           quarantine-days: "1"
