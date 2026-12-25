@@ -121,7 +121,7 @@ services:
         condition: service_healthy
 
   clamav:
-    image: docker.io/clamav/clamav:1.5.5-debian13-slim@sha256:e079692100c1c8b4d615dcecf9f198f192193cd384c66575680859823868676a
+    image: docker.io/clamav/clamav:1.5.5-debian13-slim@sha256:9234a767ae79dcafedd3027e434316a1aba9c57465127b2c65692402efde740a
     environment:
       CLAMAV_STREAM_MAX_LENGTH: 220M
       CLAMAV_MAX_SCAN_SIZE: 200M
