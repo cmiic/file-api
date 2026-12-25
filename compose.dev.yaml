@@ -140,7 +140,7 @@ services:
       start_period: 300s
 
   malware-scanner-api:
-    image: ghcr.io/cmiic/malware-scanner-api:v1.0.6@sha256:141f5ddb9c7d0e889f4488f835db1efcd8f58e305dfc2ef78adebd389576f4c4
+    image: ghcr.io/cmiic/malware-scanner-api:v1.0.7@sha256:9599ab9d0d518bad7cc2a29bfec249adcdc7337ee7712211355d2a9c52586973
     read_only: true
     tmpfs:
       - /tmp:size=256m
