@@ -2,8 +2,10 @@ name: Dependabot Auto-merge (Cron)
 
 on:
   schedule:
-    # Run every 8 hours at 00:25, 08:25, and 16:25 UTC
-    - cron: '25 0,8,16 * * *'
+    # Once a day, one hour after Dependabot (21:25 UTC, see dependabot.yml), so
+    # that pull requests from the day before have just passed the one-day
+    # quarantine
+    - cron: '25 22 * * *'
   workflow_dispatch: {}
 
 permissions:
